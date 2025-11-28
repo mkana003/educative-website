@@ -1,36 +1,160 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Educative Course Platform
 
-## Getting Started
+A modern, full-stack educational course management platform built with Next.js 16, React 19, and TypeScript.
 
-First, run the development server:
+## Features
+
+✨ **Course Management**
+
+- Browse courses with search and filters (difficulty, tags)
+- View detailed course information
+- Create and edit courses with validation
+- Responsive design with dark/light mode
+
+🛠 **Technical Highlights**
+
+- TypeScript for type safety
+- Zod schema validation
+- Mock mode for development
+- Unit tests with Vitest
+- Error boundaries and loading states
+- Toast notifications
+- Local Express API server included
+
+Setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Set API base URL (optional):
+   Create `.env.local` and set:
+
+```bash
+NEXT_PUBLIC_API_BASE_URL=http://localhost:4000
+NEXT_PUBLIC_USE_MOCK=false
+```
+
+3. Run the app:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+API Expectations
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `GET /courses` → returns `Course[]`
+- `GET /courses/:id` → returns `Course`
+- `POST /courses` → creates course and returns created `Course` (with `id`)
+- `PUT /courses/:id` → updates course and returns updated `Course`
+- `DELETE /courses/:id` → deletes course
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Local API Server
 
-## Learn More
+A lightweight Express server is included for local development.
 
-To learn more about Next.js, take a look at the following resources:
+- Start the API server:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run api
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Point the frontend to it with the environment variables shown above.
 
-## Deploy on Vercel
+Endpoints:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `GET /courses` – list courses (supports `q`, `difficulty`, `tag` query params)
+- `GET /courses/:id` – get a single course
+- `POST /courses` – create a course (validated via Zod)
+- `PUT /courses/:id` – update a course (partial updates allowed)
+- `DELETE /courses/:id` – delete a course
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Routes
+
+- `/` → Landing page with hero CTA
+- `/courses` → Course list with search/filters
+- `/courses/new` → Create new course
+- `/courses/[id]` → Course detail view
+- `/courses/[id]/edit` → Edit existing course
+
+## Architecture
+
+See [ARCHITECTURE.md](./ARCHITECTURE.md) for detailed design decisions, scalability considerations, and technical rationale.
+
+## Testing
+
+```bash
+npm test           # Run all tests
+npm test -- --coverage  # Generate coverage report
+```
+
+**Test Coverage:**
+
+- API service functions (mock mode)
+- Zod validation schemas
+- Form input validation
+
+## Development Mode
+
+**Mock Mode (default)**: Uses in-memory data
+
+```bash
+NEXT_PUBLIC_USE_MOCK=true
+```
+
+**API Mode**: Connects to backend
+
+```bash
+NEXT_PUBLIC_USE_MOCK=false
+NEXT_PUBLIC_API_BASE_URL=http://localhost:4000
+```
+
+## Troubleshooting
+
+**Port already in use:**
+
+```bash
+lsof -ti:3000 | xargs kill  # Kill Next.js
+lsof -ti:4000 | xargs kill  # Kill API
+```
+
+**Dark mode flicker:**
+Theme is persisted to localStorage and applied before first paint via inline script.
+
+**Hydration warnings:**
+Suppressed on html/body tags due to theme class injection.
+
+## Tech Stack
+
+- **Frontend**: Next.js 16, React 19, TypeScript
+- **Styling**: Tailwind CSS v4, CSS Variables
+- **Validation**: Zod
+- **HTTP**: Axios
+- **Testing**: Vitest
+- **Backend**: Express, CORS
+
+## Project Structure
+
+```
+src/
+├── app/              # Next.js App Router pages
+├── components/       # Reusable UI components
+├── lib/
+│   ├── api/         # API client and services
+│   └── validation/  # Zod schemas
+api/
+└── server.js        # Express API server
+```
+
+## Contributing
+
+1. Ensure TypeScript compiles: `npm run build`
+2. Run tests: `npm test`
+3. Follow existing code style (ESLint)
+4. Add tests for new features
+
+## License
+
+MIT
